@@ -104,7 +104,7 @@ const portfolioVideos=[...document.querySelectorAll("video")];
 portfolioVideos.forEach(video=>{
   video.setAttribute("playsinline","");
   video.setAttribute("webkit-playsinline","");
-  video.preload="metadata";
+  video.preload="none";
 
   video.addEventListener("error",()=>{
     const card=video.closest(".video-card");
@@ -118,12 +118,13 @@ portfolioVideos.forEach(video=>{
 });
 
 /* Hero videos can autoplay muted; portfolio videos stay user-controlled. */
-const heroVideos=[...document.querySelectorAll(".hero-media video")];
-heroVideos.forEach(video=>{
-  video.muted=true;
-  video.defaultMuted=true;
-  video.play().catch(()=>{});
-});
+const heroVideo=document.querySelector(".hero-media-one video");
+if(heroVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  heroVideo.muted=true;
+  heroVideo.defaultMuted=true;
+  heroVideo.play().catch(()=>{});
+}
+// Decorative secondary hero clips stay unloaded to reduce initial network and CPU work.
 
 /* 3D portfolio tilt — disabled on touch */
 if(window.matchMedia("(pointer:fine)").matches){
@@ -140,20 +141,4 @@ if(window.matchMedia("(pointer:fine)").matches){
   });
 }
 
-/* Floating hero particles */
-const hero=document.querySelector(".hero");
-if(hero){
-  const fragment=document.createDocumentFragment();
-  for(let i=0;i<10;i++){
-    const p=document.createElement("i");
-    p.className="hero-particle";
-    const s=2+Math.random()*3;
-    p.style.width=p.style.height=s+"px";
-    p.style.left=(8+Math.random()*84)+"%";
-    p.style.top=(25+Math.random()*60)+"%";
-    p.style.animationDuration=(7+Math.random()*7)+"s";
-    p.style.animationDelay=(Math.random()*6)+"s";
-    fragment.appendChild(p);
-  }
-  hero.appendChild(fragment);
-}
+/* Decorative particles removed: keep mobile rendering lightweight. */
