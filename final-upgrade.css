@@ -417,3 +417,27 @@ html.js body.vf-car-intro .hero-media-three{
 .pricing-disclaimer { max-width: 850px; margin: 1.5rem 0 0; color: var(--muted, #a3aaa3); font-size: .88rem; line-height: 1.7; }
 @media (max-width: 850px) { .pricing-grid { grid-template-columns: 1fr 1fr; } .pricing-card:last-child { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .pricing-grid { grid-template-columns: 1fr; } .pricing-card:last-child { grid-column: auto; } .website-pricing { padding-top: 2.5rem; } }
+
+
+/* Performance pass: prioritise quick first paint and smooth mobile scrolling. */
+@media (max-width: 800px) {
+  body:before { display: none !important; }
+  .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .hero-media-two, .hero-media-three { display: none !important; }
+  .orb { filter: blur(28px) !important; animation: none !important; }
+  .reveal {
+    filter: none !important;
+    transform: translateY(14px) !important;
+    transition: opacity .4s ease, transform .4s ease !important;
+  }
+  .reveal.is-visible { filter: none !important; transform: none !important; }
+  .ticker-track { animation-duration: 48s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
