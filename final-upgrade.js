@@ -129,7 +129,7 @@
     function reply(raw){
       const q=raw.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9£₦]+/g," ").trim();
       const has=(words)=>words.some(word=>q.includes(word));
-      const websiteIntent=has(["website","web design","web development","portfolio","landing page","online store","ecommerce","e commerce"]);
+      const websiteIntent=has(["website","web design","web development","portfolio","landing page"]);
       const adIntent=has(["advert","video ad","commercial","ugc","social media","reel","campaign","promo"]);
       const pricingIntent=has(["price","pricing","cost","how much","budget","rate","£","₦"]);
       const contactIntent=has(["contact","whatsapp","human","speak to","talk to someone","email"]);
@@ -165,14 +165,14 @@
         return;
       }
       if(pricingIntent){
-        addMessage("The basic website package starts from £600. Business Pro, Premium and online store projects are quoted to scope. A local Naira quote is available on request. AI advert pricing depends on the length, creative, production and deliverables.", "bot", [
+        addMessage("Our website packages are Starter at ₦150,000, Business Pro at ₦300,000 and Premium at ₦600,000. Final scope, timeline and deliverables are agreed before work begins. AI advert pricing depends on the creative, production and deliverables.", "bot", [
           {label:"See website packages",onClick:goToPricing},
           {label:"Discuss a project",onClick:askProject}
         ]);
         return;
       }
       if(websiteIntent){
-        addMessage("We build mobile-friendly business and portfolio websites, landing pages and online stores. The basic website starts from £600; larger projects are quoted to scope. Tell me what your website needs to do and I can help you prepare a project brief.", "bot", [
+        addMessage("We build mobile-friendly business and portfolio websites and focused landing pages. Our website packages are Starter at ₦150,000, Business Pro at ₦300,000 and Premium at ₦600,000. Tell me what your website needs to do and I can help you prepare a project brief.", "bot", [
           {label:"See website packages",onClick:goToPricing},
           {label:"Plan a website",onClick:()=>{lead.service="Website design";startProject();}}
         ]);
@@ -196,7 +196,7 @@
         return;
       }
       if(has(["service","what do you do","offer","what is vantaframe"])){
-        addMessage("Vantaframe Studio offers AI video advertising and website design, including business websites, portfolios, landing pages and online stores. We can help you decide which service fits your goal.");
+        addMessage("Vantaframe Studio offers AI video advertising and website design, including business websites, portfolios and landing pages. We can help you decide which service fits your goal.");
         askProject();
         return;
       }
